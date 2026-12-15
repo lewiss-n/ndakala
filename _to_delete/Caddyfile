@@ -1,0 +1,23 @@
+# Caddy gets and renews HTTPS certificates automatically.
+{$DOMAIN}, www.{$DOMAIN} {
+	encode zstd gzip
+
+	# Send www to the main address
+	@www host www.{$DOMAIN}
+	redir @www https://{$DOMAIN}{uri} permanent
+
+	request_body {
+		max_size 12MB
+	}
+
+	reverse_proxy app:3000
+
+	header {
+		-Server
+	}
+
+	log {
+		output stdout
+		format console
+	}
+}

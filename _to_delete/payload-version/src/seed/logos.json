@@ -1,0 +1,357 @@
+[
+{
+"kind": "client",
+"slug": "office-of-the-auditor-general",
+"name": "Office of the Auditor-General"
+},
+{
+"kind": "client",
+"slug": "zuri-health",
+"name": "Zuri Health"
+},
+{
+"kind": "client",
+"slug": "gertrude-s-children-s-hospital",
+"name": "Gertrude's Children's Hospital"
+},
+{
+"kind": "client",
+"slug": "kilimall",
+"name": "Kilimall"
+},
+{
+"kind": "client",
+"slug": "andbeyond",
+"name": "&Beyond"
+},
+{
+"kind": "client",
+"slug": "speedaf-express",
+"name": "Speedaf Express"
+},
+{
+"kind": "client",
+"slug": "voltalia",
+"name": "Voltalia"
+},
+{
+"kind": "client",
+"slug": "bristol-park-hospital",
+"name": "Bristol Park Hospital"
+},
+{
+"kind": "client",
+"slug": "kenya-property-developers-association",
+"name": "Kenya Property Developers Association"
+},
+{
+"kind": "client",
+"slug": "kpc-retirement-benefits-scheme",
+"name": "KPC Retirement Benefits Scheme"
+},
+{
+"kind": "client",
+"slug": "enwealth",
+"name": "Enwealth"
+},
+{
+"kind": "client",
+"slug": "verity",
+"name": "Verity"
+},
+{
+"kind": "client",
+"slug": "avic-international",
+"name": "AVIC International"
+},
+{
+"kind": "client",
+"slug": "btn",
+"name": "BTN"
+},
+{
+"kind": "client",
+"slug": "gobeba",
+"name": "Gobeba"
+},
+{
+"kind": "client",
+"slug": "boma",
+"name": "BOMA"
+},
+{
+"kind": "client",
+"slug": "balloon-safaris",
+"name": "Balloon Safaris"
+},
+{
+"kind": "client",
+"slug": "international-french-school-of-nairobi",
+"name": "International French School of Nairobi"
+},
+{
+"kind": "client",
+"slug": "youth-alive-kenya",
+"name": "Youth Alive! Kenya"
+},
+{
+"kind": "client",
+"slug": "kituo-cha-sheria",
+"name": "Kituo Cha Sheria"
+},
+{
+"kind": "client",
+"slug": "act-act-change-transform",
+"name": "Act! (Act Change Transform)"
+},
+{
+"kind": "client",
+"slug": "tembo-sacco",
+"name": "Tembo Sacco"
+},
+{
+"kind": "client",
+"slug": "chai-sacco",
+"name": "Chai Sacco"
+},
+{
+"kind": "client",
+"slug": "yetu-sacco",
+"name": "Yetu Sacco"
+},
+{
+"kind": "client",
+"slug": "mns-risk-and-insurance-brokers",
+"name": "MNS Risk & Insurance Brokers"
+},
+{
+"kind": "client",
+"slug": "bloom-insurance-brokers",
+"name": "Bloom Insurance Brokers"
+},
+{
+"kind": "client",
+"slug": "mycredit",
+"name": "MyCredit"
+},
+{
+"kind": "client",
+"slug": "gateway-logistics",
+"name": "Gateway Logistics"
+},
+{
+"kind": "client",
+"slug": "amriya",
+"name": "Amriya"
+},
+{
+"kind": "client",
+"slug": "romo-house",
+"name": "Romo House"
+},
+{
+"kind": "client",
+"slug": "far-east-cable",
+"name": "Far East Cable"
+},
+{
+"kind": "client",
+"slug": "gulsan",
+"name": "Gulsan"
+},
+{
+"kind": "client",
+"slug": "west-china-cement",
+"name": "West China Cement"
+},
+{
+"kind": "client",
+"slug": "ibtci",
+"name": "IBTCI"
+},
+{
+"kind": "client",
+"slug": "chanzi",
+"name": "Chanzi"
+},
+{
+"kind": "client",
+"slug": "gsm-retail-kenya",
+"name": "GSM Retail Kenya"
+},
+{
+"kind": "client",
+"slug": "cerapack",
+"name": "Cerapack"
+},
+{
+"kind": "client",
+"slug": "sky-brite",
+"name": "Sky-Brite"
+},
+{
+"kind": "client",
+"slug": "delve-training",
+"name": "Delve Training"
+},
+{
+"kind": "client",
+"slug": "innovi",
+"name": "Innovi"
+},
+{
+"kind": "client",
+"slug": "sustainet-group",
+"name": "Sustainet Group"
+},
+{
+"kind": "client",
+"slug": "gtc-nairobi",
+"name": "GTC Nairobi"
+},
+{
+"kind": "client",
+"slug": "the-bull",
+"name": "The Bull"
+},
+{
+"kind": "client",
+"slug": "kaburus",
+"name": "Kaburus"
+},
+{
+"kind": "client",
+"slug": "fep",
+"name": "FEP"
+},
+{
+"kind": "client",
+"slug": "ics-sp",
+"name": "ICS SP"
+},
+{
+"kind": "client",
+"slug": "vambeco",
+"name": "Vambeco"
+},
+{
+"kind": "client",
+"slug": "hydromatics",
+"name": "Hydromatics"
+},
+{
+"kind": "client",
+"slug": "timber-treatment-international",
+"name": "Timber Treatment International"
+},
+{
+"kind": "client",
+"slug": "di-lorenzo",
+"name": "Di Lorenzo"
+},
+{
+"kind": "client",
+"slug": "sphc",
+"name": "SPHC"
+},
+{
+"kind": "client",
+"slug": "kpa-pension-scheme",
+"name": "KPA Pension Scheme"
+},
+{
+"kind": "partner",
+"slug": "kenya-revenue-authority",
+"name": "Kenya Revenue Authority"
+},
+{
+"kind": "partner",
+"slug": "icpak",
+"name": "ICPAK"
+},
+{
+"kind": "partner",
+"slug": "cpa-uganda",
+"name": "CPA Uganda"
+},
+{
+"kind": "partner",
+"slug": "institute-of-internal-auditors-kenya",
+"name": "Institute of Internal Auditors Kenya"
+},
+{
+"kind": "partner",
+"slug": "institute-of-certified-secretaries",
+"name": "Institute of Certified Secretaries"
+},
+{
+"kind": "partner",
+"slug": "institute-of-human-resource-management",
+"name": "Institute of Human Resource Management"
+},
+{
+"kind": "partner",
+"slug": "un-global-compact-network-kenya",
+"name": "UN Global Compact Network Kenya"
+},
+{
+"kind": "partner",
+"slug": "capital-markets-authority",
+"name": "Capital Markets Authority"
+},
+{
+"kind": "partner",
+"slug": "insurance-regulatory-authority",
+"name": "Insurance Regulatory Authority"
+},
+{
+"kind": "partner",
+"slug": "retirement-benefits-authority",
+"name": "Retirement Benefits Authority"
+},
+{
+"kind": "partner",
+"slug": "sasra",
+"name": "SASRA"
+},
+{
+"kind": "partner",
+"slug": "financial-reporting-centre",
+"name": "Financial Reporting Centre"
+},
+{
+"kind": "partner",
+"slug": "ministry-of-co-operatives-and-msme-development",
+"name": "Ministry of Co-operatives and MSME Development"
+},
+{
+"kind": "partner",
+"slug": "nita",
+"name": "NITA"
+},
+{
+"kind": "partner",
+"slug": "association-of-turnaround-and-insolvency-kenya",
+"name": "Association of Turnaround & Insolvency Kenya"
+},
+{
+"kind": "partner",
+"slug": "unicorn-registrars",
+"name": "Unicorn Registrars"
+},
+{
+"kind": "partner",
+"slug": "silverlake",
+"name": "Silverlake"
+},
+{
+"kind": "partner",
+"slug": "wingubox",
+"name": "Wingubox"
+},
+{
+"kind": "partner",
+"slug": "tally",
+"name": "Tally"
+}
+]

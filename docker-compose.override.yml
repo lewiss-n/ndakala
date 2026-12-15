@@ -1,0 +1,11 @@
+# Used automatically on your own computer: builds the website from your local code.
+#   docker compose up -d --build
+# The VPS skips this file (its .env sets COMPOSE_FILE=docker-compose.yml) and downloads the
+# image GitHub built instead.
+services:
+  app:
+    build:
+      context: .
+      target: runner
+    image: ndakala-web:local
+    pull_policy: never # local-only image: build it, never look for it online

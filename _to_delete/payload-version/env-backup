@@ -1,0 +1,41 @@
+# ---------------------------------------------------------------
+# Ndakala Advisory website: production settings
+# Keep this file private. Never commit it to Git or share it.
+# ---------------------------------------------------------------
+
+# Port the website listens on, on the VPS (Nginx Proxy Manager forwards to it)
+APP_PORT=3000
+
+# The website's public address. Leave EMPTY while testing on http://VPS-IP:3000.
+# Once Nginx Proxy Manager serves the domain, set it and restart: docker compose up -d app
+#   SERVER_URL=https://ndakalaadvisory.co.ke
+SERVER_URL=
+
+# Signs logins and protects the cache-refresh endpoint (generated, 64 characters)
+PAYLOAD_SECRET=de14c7f01f011e8bd8b56629cb67c49a1b65af12ada80b5587969cf0b296f268
+
+# Database (password generated; only the app and backup containers use it)
+POSTGRES_DB=ndakala
+POSTGRES_USER=ndakala
+POSTGRES_PASSWORD=aQ96ksxnvWxU3TWcqRgXdUxNYOkQkhxLTKKc3WXLVjk
+
+# Email through the firm's Microsoft 365
+# 1. Create the mailbox website@ndakalaadvisory.co.ke in Microsoft 365
+# 2. Turn on "Authenticated SMTP" for that mailbox in the Microsoft 365 admin centre
+# 3. Put its password below
+SMTP_HOST=smtp.office365.com
+SMTP_PORT=587
+SMTP_USER=website@ndakalaadvisory.co.ke
+SMTP_PASS=
+EMAIL_FROM=website@ndakalaadvisory.co.ke
+# Where new enquiries, applications and registrations are sent (comma-separated for several)
+NOTIFY_EMAIL=info@ndakalaadvisory.co.ke
+
+# Optional: first admin login created during seeding.
+# Leave empty to create it in the browser at /admin instead (recommended).
+SEED_ADMIN_EMAIL=
+SEED_ADMIN_PASSWORD=
+
+# Backups: keep 14 days, run daily at 2:00 am Nairobi time
+BACKUP_KEEP_DAYS=14
+BACKUP_SCHEDULE=0 2 * * *

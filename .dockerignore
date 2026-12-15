@@ -1,0 +1,17 @@
+node_modules
+.next
+.git
+media
+private-uploads
+backups
+.env
+.env.*
+!.env.example
+*.log
+Dockerfile*
+docker-compose*.yml
+deploy
+scripts
+.github
+README.md
+_to_delete
