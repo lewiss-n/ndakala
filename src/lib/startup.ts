@@ -1,4 +1,4 @@
-import { ready } from './db'
+import { databaseUrl, ready } from './db'
 
 declare global {
   // eslint-disable-next-line no-var
@@ -9,7 +9,7 @@ declare global {
 export async function startup() {
   if (globalThis.__ndkStarted) return
   globalThis.__ndkStarted = true
-  if (!process.env.DATABASE_URL && !process.env.POSTGRES_URL) {
+  if (!databaseUrl()) {
     console.error('[db] DATABASE_URL is not set: the website cannot start without its database.')
     return
   }

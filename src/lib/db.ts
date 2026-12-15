@@ -18,9 +18,24 @@ declare global {
 /** All of the website's tables live in their own "site" schema. */
 const SCHEMA = 'site'
 
+/**
+ * The database address. Neon (the Vercel demo) gives two: a pooled one, whose pooler refuses the
+ * search_path setting below, and a direct ("unpooled") one, which is used when present.
+ * A Neon pooled address on its own is turned into the direct one (its host without "-pooler").
+ * On the VPS only DATABASE_URL is set, so nothing changes there.
+ */
+export function databaseUrl() {
+  const url =
+    process.env.DATABASE_URL_UNPOOLED ||
+    process.env.POSTGRES_URL_NON_POOLING ||
+    process.env.DATABASE_URL ||
+    process.env.POSTGRES_URL ||
+    ''
+  return url.replace(/@([^/@:]+)-pooler\.([^/@:]*neon\.tech)/, '@$1.$2')
+}
+
 function createPool() {
-  // Vercel's database integrations (Neon) may name it POSTGRES_URL.
-  const connectionString = process.env.DATABASE_URL || process.env.POSTGRES_URL
+  const connectionString = databaseUrl()
   if (!connectionString) throw new Error('DATABASE_URL is not set. Point it at the PostgreSQL database, e.g. postgres://user:pass@db:5432/ndakala')
   const p = new pg.Pool({
     connectionString,
