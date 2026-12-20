@@ -24,7 +24,9 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ s
   const featured = insights.slice(0, 3)
   const moreInsights = insights.slice(3, 7)
   const upcoming = trainings.filter(isUpcoming).reverse().slice(0, 3)
-  const leaders = [...people.filter((p) => p.group === 'partners'), ...people.filter((p) => p.group === 'board')]
+  // The external Advisory Board comes first, then the Partners (who also sit on the board).
+  const board = people.filter((p) => p.group === 'board')
+  const partners = people.filter((p) => p.group === 'partners')
   const team = people.filter((p) => p.group === 'technical' || p.group === 'people')
   const clientLogos = logos.filter((l) => l.kind === 'client')
   const partnerLogos = logos.filter((l) => l.kind === 'partner')
@@ -68,7 +70,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ s
               </div>
               <div className="hero__badge">
                 <b>Praxity Global Alliance</b>
-                Independent member firm, with reach in 120+ countries.
+                Independent member firm, with reach in 110+ countries.
               </div>
             </div>
           </div>
@@ -199,11 +201,16 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ s
           </Reveal>
           <Reveal delay={0.1}>
             <p className="lead" style={{ margin: 0 }}>{site.praxity.text}</p>
+            {site.praxity.logo && (
+              <span className="praxity-logo">
+                <img src={site.praxity.logo} alt="Praxity: a member of the Praxity Global Alliance" width={505} height={111} />
+              </span>
+            )}
           </Reveal>
         </div>
         {site.praxity.stats.length > 0 && (
           <div className="wrap" style={{ marginTop: 56, position: 'relative' }}>
-            <Reveal className="stats" delay={0.1}>
+            <Reveal className="stats stats--six" delay={0.1}>
               {site.praxity.stats.map((s) => (
                 <div className="stat" key={s.label}>
                   <b>{s.value}</b>
@@ -281,14 +288,40 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ s
                 <p className="lead">More than 60 professionals across audit, tax, advisory, HR and IT, guided by an advisory board of seasoned business leaders.</p>
               </Reveal>
             </div>
-            {leaders.length > 0 && (
-              <div className="people people--lg">
-                {leaders.map((p, i) => (
-                  <PersonCard p={p} key={p.slug} i={i} showBio />
-                ))}
+            <nav className="people-nav" aria-label="Our people">
+              {board.length > 0 && <a href="#advisory-board">Advisory Board</a>}
+              {partners.length > 0 && <a href="#partners">Partners</a>}
+              {team.length > 0 && <a href="#team">Our team</a>}
+            </nav>
+            {board.length > 0 && (
+              <div className="people-group" id="advisory-board">
+                <h3 className="people-group__title">Advisory Board</h3>
+                <p className="people-group__note">
+                  Our external advisory board brings seasoned business leadership to the firm. Our {partners.length === 3 ? 'three ' : ''}partners are also members of the Advisory Board.
+                </p>
+                <div className="people people--lg">
+                  {board.map((p, i) => (
+                    <PersonCard p={p} key={p.slug} i={i} showBio />
+                  ))}
+                </div>
               </div>
             )}
-            {team.length > 0 && <FaceGrid people={team} />}
+            {partners.length > 0 && (
+              <div className="people-group" id="partners">
+                <h3 className="people-group__title">Partners</h3>
+                <div className="people people--lg">
+                  {partners.map((p, i) => (
+                    <PersonCard p={p} key={p.slug} i={i} showBio tag="Advisory Board member" />
+                  ))}
+                </div>
+              </div>
+            )}
+            {team.length > 0 && (
+              <div className="people-group" id="team">
+                <h3 className="people-group__title">Our team</h3>
+                <FaceGrid people={team} />
+              </div>
+            )}
           </div>
         </section>
       )}

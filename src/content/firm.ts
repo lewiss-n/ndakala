@@ -37,15 +37,15 @@ const peopleData = [
     ],
   },
   {
-    slug: 'abraham-kiptum', honorific: 'CPA', name: 'Abraham Kiptum', role: 'Partner', credentials: 'MBA, B.Com, CPAK', group: 'partners', order: 2,
+    slug: 'abraham-kiptum', honorific: 'CPA', name: 'Abraham Kiptum', role: 'Senior Partner', credentials: 'MBA, B.Com, CPAK, IIA K, IOD', group: 'partners', order: 2,
     bio: [
       'CPA Abraham K. Kiptum brings more than 30 years of experience in audit, tax and business advisory. Before joining Ndakala Advisory he oversaw financial reporting, enterprise risk and internal audit at institutions including PostBank and the Tourism Fund, leading large teams at C-suite level.',
       'He is a practising member of ICPAK and the Institute of Internal Auditors, holds a Bachelor of Commerce in Finance and a Master’s in Corporate Management, and has served on the boards of the KCA University Alumni Association, IIA and ICPAK committees.',
     ],
   },
   {
-    slug: 'christine-mayengo', honorific: 'CPA', name: 'Christine Mayengo', role: 'Senior Partner, Uganda', credentials: 'CPAK, CPAU, MBA, BCom', group: 'partners', order: 3, office: 'Kampala',
-    bio: ['CPA Christine Mayengo is Senior Partner at Ndakala & Partners LLP, the firm’s Uganda affiliate, with more than 20 years of experience in accounting, company secretarial work, receivership, financial management and audit across Kenya and Uganda.'],
+    slug: 'christine-mayengo', honorific: 'CPA', name: 'Christine Mayengo', role: 'Managing Partner, Uganda', credentials: 'CPAK, CPAU, MBA, BCom', group: 'partners', order: 3, office: 'Kampala',
+    bio: ['CPA Christine Mayengo is Managing Partner at Ndakala & Partners LLP, the firm’s Uganda affiliate, with more than 20 years of experience in accounting, company secretarial work, receivership, financial management and audit across Kenya and Uganda.'],
   },
   // Technical team
   { slug: 'wilberforce-amugune', honorific: 'CPA', name: 'Wilberforce Amugune', role: 'Director, Assurance & Corporate Finance', group: 'technical', order: 1 },
@@ -177,7 +177,7 @@ export const faqs = [
   { question: 'What industries do you serve?', answer: 'We work with financial institutions and SACCOs, manufacturing, real estate, non-profits, education, healthcare and public institutions, and we adapt our approach to any industry.' },
   { question: 'What type of clients do you work with?', answer: 'Our clients range from start-ups and small businesses to large corporations, NGOs and government bodies. Our services scale to each client’s size and needs.' },
   { question: 'What makes Ndakala Advisory different?', answer: 'We combine responsive, high-quality advice with strong technical skills and a client-first approach. One multidisciplinary team covers audit, tax, legal and advisory, so you get joined-up answers.' },
-  { question: 'Do you provide both local and international tax support?', answer: 'Yes. Our tax specialists handle domestic obligations in Kenya and Uganda as well as cross-border planning, and as a Praxity member firm we can draw on partner firms in more than 120 countries.' },
+  { question: 'Do you provide both local and international tax support?', answer: 'Yes. Our tax specialists handle domestic obligations in Kenya and Uganda as well as cross-border planning, and as a Praxity member firm we can draw on partner firms in more than 110 countries.' },
   { question: 'How do you ensure quality and compliance in your work?', answer: 'Our work follows international professional standards, with partner review and ongoing quality checks for accuracy, integrity and compliance with local and international rules.' },
   { question: 'How do you protect confidential information?', answer: 'Client information is handled under strict confidentiality and data-protection procedures, on secure systems with access limited to the engagement team.' },
   { question: 'How can your services help my business grow?', answer: 'Beyond compliance, we identify risks, improve efficiency and highlight growth opportunities, then give you practical guidance to act on them.' },
@@ -241,26 +241,26 @@ export const site = {
     { value: '300+', label: 'Clients served' },
     { value: '60+', label: 'Professionals' },
     { value: '150+', label: 'Years of combined experience' },
-    { value: '120+', label: 'Countries through Praxity' },
+    { value: '110+', label: 'Countries through Praxity' },
   ],
   about: {
     headline: 'Trusted advisers to organisations across East Africa',
     intro:
-      'Ndakala Advisory LLP is a professional services firm offering quality, responsive advice in audit, tax, legal and advisory, with offices in Nairobi and Kampala.',
+      'Ndakala Advisory LLP is a leading African Challenger Professional Services Firm providing Audit, Tax, Advisory, Risk, Transaction & Business Transformation Solutions to ambitious organizations across East Africa and beyond.',
     story: [
       'Our goal is to empower organisations through strategic collaborations that drive innovation and achieve transformative results. We build strong partnerships with clients, using our collective expertise to deliver tailored solutions that enhance performance, mitigate risks and unlock new opportunities.',
       'We aim to be a catalyst for our clients’ success and growth in a dynamic and evolving business landscape. We proudly serve a diverse and growing portfolio of more than 300 clients across industries, reflecting the trust that local and international organisations place in our expertise.',
-      'Our team of more than 60 professionals assists individuals, private companies and public institutions. As an independent member firm of Praxity Global Alliance, which brings together more than 90 independent firms in over 120 countries, we combine global reach with a deep understanding of the East African business landscape.',
+      'Our team of more than 60 professionals assists individuals, private companies and public institutions. As an independent member firm of Praxity Global Alliance, which brings together 79 independent firms with 508 offices in 83 countries, we combine global reach with a deep understanding of the East African business landscape.',
     ],
-    vision: 'To be the leading advisory and business transformation firm in Africa.',
-    mission:
-      'To provide top-notch solutions that enable our clients to transform their businesses through the deployment of seasoned experts with diverse professional skills.',
+    // From the firm's new strategic plan.
+    vision: 'To be a premier Africa’s most trusted and respected business advisory firm, creating enduring value for clients, people and society.',
+    mission: 'To provide transformative advisory services that drive sustainable growth through multi disciplinary professionals.',
     values: [
-      { title: 'Diversity', text: 'Different backgrounds and perspectives make our advice stronger.' },
-      { title: 'Integrity', text: 'We do the right thing, especially when no one is watching.' },
-      { title: 'Collaboration', text: 'We work as one team, with each other and with our clients.' },
-      { title: 'Excellence', text: 'We hold our work to the highest professional standard.' },
-      { title: 'Elevate', text: 'We help our clients and our people rise.' },
+      { title: 'Diversity', text: 'We value the strength that comes from diverse perspectives, bringing together professionals from different backgrounds and sectors to deliver well-rounded, innovative solutions.' },
+      { title: 'Integrity', text: 'We act with integrity and transparency in every engagement, providing candid advice and guiding our clients toward the best possible outcomes.' },
+      { title: 'Collaboration', text: 'We believe great solutions are built together fostering teamwork within our firm and with clients, and deploying cross-functional teams for high-impact solutions.' },
+      { title: 'Excellence', text: 'With our expertise, we help you transform your investments to stand out and thrive by leveraging Critical Factors for a Sustainable Competitive Advantage.' },
+      { title: 'Elevate', text: 'We inspire growth, innovation, and transformation in organizations and communities.' },
     ],
   },
   whyTitle: 'Why organisations choose Ndakala',
@@ -275,10 +275,14 @@ export const site = {
   praxity: {
     title: 'An independent member of Praxity Global Alliance',
     text: 'Ndakala Advisory is an independent member firm of Praxity, the top-ranked global alliance of independent accounting firms. Membership gives our clients access to trusted expertise wherever they do business.',
+    logo: '/brand/praxity-member.png',
     stats: [
-      { value: '90+', label: 'Member firms' },
-      { value: '120+', label: 'Countries' },
-      { value: '880+', label: 'Offices worldwide' },
+      { value: '508', label: 'Offices' },
+      { value: '79', label: 'Firms' },
+      { value: '83', label: 'Countries' },
+      { value: '89,000+', label: 'Expert people' },
+      { value: '110+', label: 'Countries worldwide' },
+      { value: '19', label: 'Years of shared expertise' },
     ],
   },
   offices: [

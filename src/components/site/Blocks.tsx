@@ -96,7 +96,7 @@ export function VacancyRow({ v }: { v: Job }) {
   )
 }
 
-export function PersonCard({ p, i = 0, showBio = false }: { p: Person; i?: number; showBio?: boolean }) {
+export function PersonCard({ p, i = 0, showBio = false, tag }: { p: Person; i?: number; showBio?: boolean; tag?: string }) {
   const inner = (
     <>
       <div className="person__photo">
@@ -105,6 +105,7 @@ export function PersonCard({ p, i = 0, showBio = false }: { p: Person; i?: numbe
       <h3 className="h3">{fullName(p)}</h3>
       <p>{p.role}</p>
       {p.credentials && <small>{p.credentials}</small>}
+      {tag && <span className="person__tag">{tag}</span>}
     </>
   )
   return (

@@ -50,7 +50,9 @@ export function Footer() {
             <h4>Firm</h4>
             <ul>
               <li><Link href="/#about">About us</Link></li>
-              <li><Link href="/#people">Our people</Link></li>
+              <li><Link href="/#advisory-board">Advisory Board</Link></li>
+              <li><Link href="/#partners">Partners</Link></li>
+              <li><Link href="/#team">Our people</Link></li>
               <li><Link href="/#sectors">Sectors</Link></li>
               <li><Link href="/insights">Insights</Link></li>
               <li><Link href="/trainings">Trainings & events</Link></li>
