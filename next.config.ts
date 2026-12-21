@@ -7,17 +7,16 @@ const dirname = path.dirname(fileURLToPath(import.meta.url))
 /** Old WordPress addresses → new pages, so existing links and Google results keep working. */
 const legacy: [string, string][] = [
   // Pages folded into the homepage
-  ['/about', '/#about'],
+  ['/our-team', '/people'],
   ['/services', '/#services'],
   ['/sectors', '/#sectors'],
-  ['/people', '/#people'],
   ['/contact', '/#contact'],
   // Old WordPress pages
-  ['/our-story', '/#about'],
-  ['/why-choose-us', '/#about'],
-  ['/advisory-team', '/#people'],
-  ['/partners', '/#people'],
-  ['/technical-team', '/#people'],
+  ['/our-story', '/about'],
+  ['/why-choose-us', '/about'],
+  ['/advisory-team', '/people/advisory-board'],
+  ['/partners', '/people/partners'],
+  ['/technical-team', '/people/senior-management'],
   ['/audit-assurance', '/services/audit-and-assurance'],
   ['/tax-services', '/services/tax-advisory-and-compliance'],
   ['/advisory-services', '/services/it-and-advisory-services'],

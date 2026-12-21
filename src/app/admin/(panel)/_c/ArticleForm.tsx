@@ -8,7 +8,7 @@ import { Field } from './Field'
 import { SaveBar } from './SaveBar'
 import { useSubmit } from './useSubmit'
 
-type A = { id: number; title: string; category: string; excerpt: string; body: string; cover: string | null; author: string; published: boolean; published_at: string }
+type A = { id: number; title: string; category: string; excerpt: string; body: string; cover: string | null; author: string; published: boolean; featured?: boolean; published_at: string }
 
 export function ArticleForm({ article }: { article?: A }) {
   const [state, action, pending] = useActionState(saveArticleAction, undefined)
@@ -49,6 +49,16 @@ export function ArticleForm({ article }: { article?: A }) {
         <Field label="Short summary" htmlFor="excerpt" optional hint="One or two sentences shown under the headline. Leave empty and we’ll use the first lines of the article.">
           <textarea id="excerpt" name="excerpt" className="field" rows={3} defaultValue={article?.excerpt} maxLength={400} />
         </Field>
+      </div>
+
+      <div className="card">
+        <label className="check">
+          <input type="checkbox" name="featured" defaultChecked={article?.featured} />
+          <span>
+            <b>Show in the homepage highlights</b>
+            <small>Shows this article in the slideshow at the top of the homepage. The four newest ticked articles are shown; untick older ones when they are no longer current.</small>
+          </span>
+        </label>
       </div>
 
       <SaveBar pending={pending} live={article?.published} error={state?.error} publishLabel="Publish article" what="the article" />

@@ -3,6 +3,7 @@ import type { ReactNode } from 'react'
 import { Footer } from '@/components/site/Footer'
 import { Header } from '@/components/site/Header'
 import { site } from '@/content/firm'
+import { mainMenu } from '@/content/menu'
 import { isDemo } from '@/lib/demo'
 import { siteUrl } from '@/lib/siteUrl'
 import { dmSans, poppins } from './fonts'
@@ -46,7 +47,7 @@ export default function Layout({ children }: { children: ReactNode }) {
             Demo website. Messages, bookings and job applications sent here are for testing only.
           </p>
         )}
-        <Header />
+        <Header menu={mainMenu()} />
         <main id="main">{children}</main>
         <Footer />
         {wa && (

@@ -1,0 +1,80 @@
+import type { Explainer } from './types'
+
+/** “Understanding …” sections for advisory and consulting services. Keyed by the service’s slug. */
+export const explainersAdvisoryConsulting: Record<string, Explainer> = {
+  // ---------------- Advisory ----------------
+  'risk-management-and-internal-controls': [
+    { h: 'What enterprise risk management is', p: ['Enterprise risk management (ERM) is the way an organisation identifies, assesses and manages the risks that could stop it achieving its objectives, across the whole organisation rather than department by department. It covers strategic risks such as competition and regulation, operational risks such as fraud and system failure, financial risks such as liquidity and credit, and reputational risk.'] },
+    { h: 'The building blocks', ul: ['A risk policy and framework that sets out roles, process and reporting.', 'A risk appetite statement: how much risk the board is willing to accept in pursuit of its goals.', 'Risk registers that record each risk, its likelihood and impact, the controls in place and who owns it.', 'Key risk indicators that warn when a risk is growing.', 'Regular reporting to the board and its risk or audit committee.'], p: [] },
+    { h: 'Internal controls', p: ['Internal controls are the policies and procedures that make sure things happen as intended: approvals, segregation of duties, reconciliations, access restrictions and reviews. The COSO Internal Control framework, used worldwide, groups them into five components: control environment, risk assessment, control activities, information and communication, and monitoring.'] },
+    { h: 'Why regulators care', p: ['SASRA, the Retirement Benefits Authority, the Insurance Regulatory Authority and the Mwongozo code for state corporations all expect boards to oversee risk actively. Weak risk management is one of the most common findings in regulatory inspections.'] },
+  ],
+  'business-automation-and-it-advisory': [
+    { h: 'Why system projects fail', p: ['Most failed system implementations fail for reasons that have little to do with the software: requirements were never clearly agreed, processes were automated without being improved, data was migrated without being cleaned, and controls and reports were left until after go-live. The cost is not only money but months of disruption and numbers nobody trusts.'] },
+    { h: 'What good looks like', ul: ['Clear, documented requirements agreed with the people who will use the system.', 'An objective comparison of vendors against those requirements and total cost.', 'Controls designed in: approval workflows, segregation of duties and audit trails.', 'Clean, reconciled data migration signed off before go-live.', 'Tax requirements such as eTIMS integration built in from the start.', 'A post-implementation review to confirm the system delivers what was promised.'], p: [] },
+    { h: 'IT governance', p: ['IT governance makes sure technology decisions support the organisation’s strategy and that IT risk is managed. Frameworks such as COBIT help boards ask the right questions about investment, security, continuity and data protection.'] },
+  ],
+  'due-diligence': [
+    { h: 'What due diligence is', p: ['Due diligence is the investigation a buyer, investor or lender carries out before committing money to a business. Its purpose is to confirm that the business is what it appears to be, to find problems that affect the price or the terms, and to identify protections the buyer needs in the transaction documents.'] },
+    { h: 'Financial due diligence', p: ['Financial due diligence looks behind the reported profit to the quality of earnings: which profits are sustainable, which are one-off, and what normalised EBITDA really is. It also establishes the net debt, including debt-like items such as unpaid taxes and deferred payments, and the normal level of working capital, both of which typically adjust the price.'] },
+    { h: 'Tax due diligence', p: ['A buyer of shares inherits the company’s tax history. Tax due diligence reviews the years still open to audit for exposures in every tax head, including transfer pricing and payroll, so they can be priced, covered by indemnities or fixed before completion.'] },
+    { h: 'Legal due diligence', p: ['Legal due diligence, carried out by advocates, covers ownership of shares and assets, material contracts, employment, licences, property and litigation. We coordinate it with the financial and tax work so findings come together in one picture.'] },
+  ],
+  'mergers-acquisitions-and-investment-advisory': [
+    { h: 'The transaction process', p: ['Most transactions follow a recognisable path: preparation, approach, negotiation of heads of terms, due diligence, documentation and completion. Each stage has its own risks, and decisions made early, such as how the business is presented or which buyers are approached, shape the outcome.'] },
+    { h: 'Regulatory approvals', p: ['Mergers and acquisitions above certain thresholds require approval from the Competition Authority of Kenya, and transactions with a regional dimension may need notification to the COMESA Competition Commission. Regulated sectors such as banking, insurance and pensions require their regulator’s approval for changes in control. These approvals take time and need to be built into the timetable.'] },
+    { h: 'Raising investment', p: ['For businesses raising equity or debt, investment readiness means having audited accounts, a credible business plan and financial model, clean governance and a clear story about how the money will be used. Investors discount uncertainty; preparation reduces it.'] },
+  ],
+  'business-valuation': [
+    { h: 'What a valuation is', p: ['A valuation is a reasoned estimate of what a business, shareholding or asset is worth, on a defined basis and at a defined date. The basis matters: market value, fair value for financial reporting and investment value to a particular buyer can all differ for the same business.'] },
+    { h: 'The three approaches', ul: ['Income approach: the present value of the cash flows the business is expected to generate, usually through a discounted cash flow model.', 'Market approach: comparison with prices paid for similar businesses or with listed companies’ trading multiples.', 'Asset approach: the value of the underlying assets less liabilities, often used for property and investment companies.'], p: ['A robust valuation usually applies more than one approach and explains how the results are reconciled.'] },
+    { h: 'When valuations are needed', p: ['Acquisitions and disposals, shareholder exits and disputes, employee share schemes, transfers of shares for tax purposes, purchase price allocation and impairment testing under IFRS all require valuations. Each has its own standard of evidence, and we prepare valuations to the International Valuation Standards.'] },
+  ],
+  'restructuring-and-turnaround': [
+    { h: 'Recognising the warning signs', ul: ['Persistent cash shortages and stretched payments to suppliers and KRA.', 'Covenant breaches or requests to lenders for waivers.', 'Falling margins that management cannot fully explain.', 'Rising staff turnover and loss of key customers.'], p: ['The earlier these signs are acted on, the more options the business has.'] },
+    { h: 'Informal turnaround', p: ['Most turnarounds happen without any formal process. They combine tight short-term cash management, usually through a 13-week cash flow forecast, with cost reduction, disposal of non-core assets and a renegotiation of terms with lenders, landlords and suppliers, all supported by a credible plan.'] },
+    { h: 'Formal options under the Insolvency Act', p: ['Where informal measures are not enough, the Insolvency Act, 2015 provides formal tools. Administration aims to rescue the company as a going concern or achieve a better result for creditors than liquidation, under the protection of a moratorium on creditor action. Company voluntary arrangements allow a company to agree a compromise with its creditors. Liquidation is the last resort.'] },
+  ],
+  'strategy-and-feasibility-studies': [
+    { h: 'What makes a strategic plan work', p: ['Many strategic plans are written, approved and filed. The ones that work have three things in common: the people who must deliver them helped shape them; they make clear choices about what the organisation will and will not do; and they translate those choices into priorities, budgets, owners and measures that are reviewed regularly.'] },
+    { h: 'Our approach to strategy', ul: ['Situation analysis: performance, market, stakeholders and capabilities.', 'Facilitated board and management sessions to agree direction.', 'Strategic objectives with measurable targets.', 'An implementation plan with owners, timelines and budgets.', 'A scorecard for the board to monitor progress.'], p: [] },
+    { h: 'Feasibility studies', p: ['A feasibility study tests whether a proposed project or venture can succeed before money is committed. It examines market demand, technical and operational requirements, costs, funding, financial returns and risks, and ends with a clear recommendation. Lenders and investors often require one before financing a project.'] },
+  ],
+  'company-secretarial': [
+    { h: 'What a company secretary does', p: ['The company secretary makes sure a company complies with company law and runs its board properly. That includes keeping the statutory registers, filing returns with the Business Registration Service, organising board and shareholder meetings, recording decisions accurately and advising directors on their duties.'] },
+    { h: 'Beneficial ownership', p: ['Every company in Kenya must keep a register of its beneficial owners, the natural persons who ultimately own or control it, and file that information with the Registrar. The requirement supports anti-money laundering efforts, and banks, regulators and counterparties increasingly ask for it.'] },
+    { h: 'Why records matter', p: ['Out-of-date registers and missing filings tend to surface at the worst moment: during a share sale, a fundraising, a bank facility or a dispute. Regularising them then is slower and more expensive than keeping them current.'] },
+  ],
+
+  // ---------------- Consulting ----------------
+  'accounting-and-management-reporting': [
+    { h: 'Why outsource accounting', p: ['Many organisations need professional-quality accounts without the cost of a full finance team, or need support while their team grows. Outsourcing gives them qualified accountants, a reliable monthly timetable and books that are ready for audit and tax.'] },
+    { h: 'From bookkeeping to management information', p: ['Bookkeeping records what happened. Management accounts explain it: profit by product or branch, margins, cash position and how performance compares with budget, with commentary that highlights what needs attention. Cash flow forecasts look ahead, so problems are seen before they arrive.'] },
+    { h: 'Ready for audit and tax', p: ['Because our accounting team works alongside our tax and audit specialists, the books are kept to the standard the auditor and KRA expect: reconciled, supported by eTIMS invoices and consistent with the returns filed. That makes the year-end audit faster and cheaper.'] },
+  ],
+  payroll: [
+    { h: 'What modern payroll involves', p: ['Running payroll in Kenya now means calculating and filing several statutory deductions every month, each with its own rules: PAYE income tax, the Social Health Insurance Fund (SHIF), NSSF pension contributions and the Affordable Housing Levy. Rates and thresholds change regularly, and errors affect employees directly.'] },
+    { h: 'The statutory deductions', ul: ['PAYE: income tax deducted from employment income at graduated rates, after reliefs.', 'SHIF: health insurance contributions under the Social Health Insurance Act, 2023.', 'NSSF: pension contributions shared between employer and employee under the NSSF Act, 2013.', 'Affordable Housing Levy: 1.5% from the employee, matched by the employer.'], p: [] },
+    { h: 'Confidentiality and continuity', p: ['Outsourced payroll keeps salary information confidential, removes the risk of depending on one person, and ensures that payroll and its returns agree with the financial statements, which is increasingly checked by KRA.'] },
+  ],
+  'hr-outsourcing-and-advisory': [
+    { h: 'What HR outsourcing covers', p: ['HR outsourcing gives an organisation access to qualified HR professionals without employing a full HR department. It can cover everything from policies and contracts to day-to-day employee relations, or be used for specific projects such as a salary review or an HR audit.'] },
+    { h: 'What an HR audit checks', ul: ['Employment contracts and their compliance with the Employment Act.', 'HR policies and whether they are applied consistently.', 'Personnel records and data protection.', 'Pay structures, statutory deductions and leave.', 'Disciplinary and grievance processes.', 'Occupational safety and health compliance.'], p: [] },
+    { h: 'Why fair process matters', p: ['Kenyan employment law requires both a valid reason and a fair procedure before an employee is dismissed. Many awards against employers are made not because the reason was wrong but because the process was. Sound policies and advice at the right moment prevent costly disputes.'] },
+  ],
+  recruitment: [
+    { h: 'Structured recruitment', p: ['The cost of a poor hire in a key role, in salary, lost productivity and time to replace, is far higher than the cost of a careful process. Structured recruitment uses a clear role profile, consistent interviews and objective assessments, so decisions are based on evidence rather than impressions.'] },
+    { h: 'Assessment tools', ul: ['Technical tests that reflect the real work of the role.', 'Psychometric assessments of ability and working style.', 'Structured, competency-based interviews.', 'Reference, qualification and background checks.'], p: [] },
+    { h: 'Finance roles', p: ['Because we are accountants, we know what good looks like in finance and audit roles, and can test candidates’ technical skills properly.'] },
+  ],
+  'organisational-development': [
+    { h: 'What organisational development is', p: ['Organisational development (OD) is the work of shaping an organisation’s structure, roles, systems and culture so that it can deliver its strategy. Structures that worked for a smaller organisation often hold back a larger one: decisions bottleneck, roles overlap and accountability blurs.'] },
+    { h: 'Core tools', ul: ['Organisation design: the structure, reporting lines and spans of control.', 'Job analysis and job descriptions that set clear expectations.', 'Job evaluation, which ranks roles fairly as the basis for pay.', 'Performance management that links individual goals to the strategy.', 'Succession planning for critical roles.'], p: [] },
+    { h: 'Succession planning', p: ['Succession planning identifies the roles whose loss would hurt most, and prepares people to step into them. For family businesses and organisations led by founders, it is often the single most important risk the board can manage.'] },
+  ],
+  'engagement-and-culture-surveys': [
+    { h: 'What engagement is', p: ['Employee engagement is the degree to which people are committed to their organisation and willing to give discretionary effort. Engaged teams perform better, serve customers better and stay longer.'] },
+    { h: 'Why independent surveys work', p: ['Staff are more candid with an independent party they trust to protect their anonymity. Results are reported only for groups large enough that individuals cannot be identified, and the analysis shows which teams and themes need attention.'] },
+    { h: 'From results to action', p: ['A survey only creates value if leaders act on it. We help leadership agree a small number of priorities, communicate them to staff and measure progress in the next survey.'] },
+  ],
+}

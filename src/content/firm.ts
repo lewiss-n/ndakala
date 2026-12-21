@@ -3,67 +3,8 @@
  * Taken from the 2026 company profile and the old website. Edit here and redeploy to change it.
  */
 
-const peopleData = [
-  // Advisory board
-  {
-    slug: 'peter-reinartz', name: 'Peter Reinartz', role: 'Chairman of the Advisory Board', credentials: 'MBA, MBE, BBIT', group: 'board', order: 1,
-    bio: [
-      'Peter Reinartz holds a Master of Business Engineering from Brussels University and an MBA from Louvain University. Since 1985 he has held executive roles with international groups including Philips, UPC and Orange, focusing on telecoms, IT, infrastructure and multi-play services.',
-      'He has lived and worked in Kenya since 2008, as Managing Director of Telkom Kenya (launching the Orange mobile network), Wananchi Group (launching Zuku) and Eaton Towers Kenya. Since 2015 he has focused on impact start-ups through Balozi Services, supporting young East African entrepreneurs.',
-      'He has served on the boards of Kenya Postel Directories, TEAMS and Azuri Technologies, and has been a non-executive director at Compulynx since 2016.',
-    ],
-  },
-  {
-    slug: 'joseph-mwangi', name: 'Joseph Mwangi', role: 'Member of the Advisory Board', credentials: 'CPAK, MBA, BBA', group: 'board', order: 2,
-    bio: [
-      'Joseph Mwangi Kamau has more than 20 years of experience in FMCG demand planning, sales and marketing, and is Head of Trade at a multinational manufacturer operating across Eastern Africa.',
-      'He consults across manufacturing, real estate and finance, and is a trained mentor and coach to young professionals and business executives. He founded Business Incubation Africa, a hub for coaching and mentoring start-ups.',
-      'Joseph is a member of ICPAK and the Marketing Society of Kenya, and holds a Bachelor of Commerce in Finance and an MBA in Strategic Management from USIU-Africa.',
-    ],
-  },
-  {
-    slug: 'caren-wakoli', name: 'Caren Wakoli', role: 'Member of the Advisory Board', credentials: 'BCom Sociology, MA International Studies', group: 'board', order: 3,
-    bio: [
-      'Caren Wakoli is the Founder and Executive Director of Emerging Leaders Foundation–Africa, a non-profit dedicated to nurturing ethical, values-driven leaders across the continent. She brings more than two decades of experience in leadership development, governance, democracy and youth empowerment.',
-      'Caren is an Obama Foundation Leader, an Eisenhower Global Women Leaders Fellow and a Stanford University Fisher Family Fellow, and has been named among the Top 100 Most Influential African Women.',
-    ],
-  },
-  // Partners
-  {
-    slug: 'noah-ndakala', honorific: 'CPA', name: 'Noah Ndakala', role: 'Managing Partner', credentials: 'CPA, CS, MBA, B.Com, FHRM, CIA', group: 'partners', order: 1,
-    bio: [
-      'CPA Noah Ndakala is the founder and Managing Partner of Ndakala Advisory LLP, with more than 25 years of experience in audit, tax and business advisory. Before founding the firm he spent over 20 years at leading local and international audit firms at senior and partner level.',
-      'He advises clients in financial services, real estate, manufacturing, oil and gas, the public sector and public benefit organisations. He is a practising member of ICPAK, ICPAU, ICS, the Institute of Internal Auditors and IHRM, and holds a Bachelor of Commerce in Finance and an MBA in Strategic Management from USIU-Africa.',
-    ],
-  },
-  {
-    slug: 'abraham-kiptum', honorific: 'CPA', name: 'Abraham Kiptum', role: 'Senior Partner', credentials: 'MBA, B.Com, CPAK, IIA K, IOD', group: 'partners', order: 2,
-    bio: [
-      'CPA Abraham K. Kiptum brings more than 30 years of experience in audit, tax and business advisory. Before joining Ndakala Advisory he oversaw financial reporting, enterprise risk and internal audit at institutions including PostBank and the Tourism Fund, leading large teams at C-suite level.',
-      'He is a practising member of ICPAK and the Institute of Internal Auditors, holds a Bachelor of Commerce in Finance and a Master’s in Corporate Management, and has served on the boards of the KCA University Alumni Association, IIA and ICPAK committees.',
-    ],
-  },
-  {
-    slug: 'christine-mayengo', honorific: 'CPA', name: 'Christine Mayengo', role: 'Managing Partner, Uganda', credentials: 'CPAK, CPAU, MBA, BCom', group: 'partners', order: 3, office: 'Kampala',
-    bio: ['CPA Christine Mayengo is Managing Partner at Ndakala & Partners LLP, the firm’s Uganda affiliate, with more than 20 years of experience in accounting, company secretarial work, receivership, financial management and audit across Kenya and Uganda.'],
-  },
-  // Technical team
-  { slug: 'wilberforce-amugune', honorific: 'CPA', name: 'Wilberforce Amugune', role: 'Director, Assurance & Corporate Finance', group: 'technical', order: 1 },
-  { slug: 'linnet-idagiza', honorific: 'CHRPK', name: 'Linnet Idagiza', role: 'Director, Human Capital / People & Culture', group: 'technical', order: 2 },
-  { slug: 'muragu-jane', honorific: 'LLB', name: 'Muragu Jane', role: 'Manager, Tax', group: 'technical', order: 3 },
-  { slug: 'maxwell-kiritu', honorific: 'CPA', name: 'Maxwell Kiritu', role: 'Manager, Advisory Services', group: 'technical', order: 4 },
-  { slug: 'moses-njagi', honorific: 'CPA', name: 'Moses Njagi', role: 'Manager, Sacco Audits', group: 'technical', order: 5 },
-  { slug: 'domminick-nzuki', honorific: 'CPA', name: 'Domminick Nzuki', role: 'Manager, Corporates Audit', group: 'technical', order: 6 },
-  { slug: 'emmanuel-kyalo', honorific: 'CPA', name: 'Emmanuel Kyalo', role: 'Manager, Not-for-Profit Audit', group: 'technical', order: 7 },
-  { slug: 'alfred-indeche', honorific: 'CPA', name: 'Alfred Indeche', role: 'Audit Senior', group: 'technical', order: 8 },
-  // Our people
-  { slug: 'maryann-kiara', honorific: 'CPA', name: 'Maryann Kiara', role: 'Senior, Financial Institutions Audit', group: 'people', order: 1 },
-  { slug: 'leonard-keya', name: 'Leonard Keya', role: 'Senior, Compliance & Employment Taxes', group: 'people', order: 2 },
-  { slug: 'pauline-muthoni', name: 'Pauline Muthoni', role: 'Senior, HR Consultant', group: 'people', order: 3 },
-  { slug: 'sarah-gitu', name: 'Sarah Gitu', role: 'Tax Senior', group: 'people', order: 4 },
-  { slug: 'latifah-aziz', name: 'Latifah Aziz', role: 'Client Experience Executive', group: 'people', order: 5 },
-  { slug: 'micah-mogaka', name: 'Micah Mogaka', role: 'Business Development Executive', group: 'people', order: 6 },
-] as const
+import { peopleData, type PersonData, type PersonGroup } from './people'
+import type { SectorKey } from './practice/types'
 
 const servicesData = [
   {
@@ -124,7 +65,7 @@ const servicesData = [
     ],
   },
   {
-    title: 'Consulting Services', order: 4, leads: ['linnet-idagiza', 'pauline-muthoni'],
+    title: 'Consulting Services', order: 4, leads: ['linnet-idagiza', 'noah-ndakala'],
     summary: 'Outsourced finance and people solutions that let you focus on running the business.',
     offerings: [
       ['Payroll', 'Accurate, compliant payroll processing and statutory returns.'],
@@ -144,10 +85,10 @@ const servicesData = [
 ] as const
 
 export const sectors = [
-  { title: 'Corporate & Trading Organisations', order: 1, summary: 'Businesses of every size, from family enterprises to multinationals.', clients: ['Manufacturing & processing', 'Building & construction', 'Oil & gas', 'Hospitality', 'Professional services firms', 'Transport & logistics', 'Retail & distribution'] },
-  { title: 'Public Benefit Organisations', order: 2, summary: 'Donor-funded and member-based organisations that need accountability they can show.', clients: ['Local & international NGOs', 'Associations', 'Membership clubs', 'Missionary hospitals & schools', 'Faith-based organisations', 'Charitable trusts & foundations'] },
-  { title: 'Financial Institutions', order: 3, summary: 'Regulated institutions where governance and risk management are critical.', clients: ['Savings & credit co-operatives (SACCOs)', 'Micro-lenders & microfinance', 'Investment companies', 'Insurance companies', 'Pension funds', 'Banks'] },
-  { title: 'Public Sector', order: 4, summary: 'Government bodies delivering services and managing public funds.', clients: ['Government institutions', 'State-owned companies', 'Parastatals', 'Public learning institutions', 'Public hospitals'] },
+  { slug: 'corporate-and-trading', title: 'Corporate & Trading Organisations', order: 1, summary: 'Businesses of every size, from family enterprises to multinationals.', clients: ['Manufacturing & processing', 'Building & construction', 'Oil & gas', 'Hospitality', 'Professional services firms', 'Transport & logistics', 'Retail & distribution'] },
+  { slug: 'public-benefit-organisations', title: 'Public Benefit Organisations', order: 2, summary: 'Donor-funded and member-based organisations that need accountability they can show.', clients: ['Local & international NGOs', 'Associations', 'Membership clubs', 'Missionary hospitals & schools', 'Faith-based organisations', 'Charitable trusts & foundations'] },
+  { slug: 'financial-institutions', title: 'Financial Institutions', order: 3, summary: 'Regulated institutions where governance and risk management are critical.', clients: ['Savings & credit co-operatives (SACCOs)', 'Micro-lenders & microfinance', 'Investment companies', 'Insurance companies', 'Pension funds', 'Banks'] },
+  { slug: 'public-sector', title: 'Public Sector', order: 4, summary: 'Government bodies delivering services and managing public funds.', clients: ['Government institutions', 'State-owned companies', 'Parastatals', 'Public learning institutions', 'Public hospitals'] },
 ]
 
 
@@ -191,19 +132,8 @@ export const forums = [
 // ---------------------------------------------------------------------------
 
 export type Block = string | { h: 2 | 3; text: string } | { ul: readonly string[] }
-export type PersonGroup = 'board' | 'partners' | 'technical' | 'people'
-export type Person = {
-  slug: string
-  name: string
-  honorific?: string
-  role: string
-  credentials?: string
-  group: PersonGroup
-  order: number
-  office?: string
-  bio?: readonly string[]
-  photo: string
-}
+export type { PersonGroup }
+export type Person = PersonData & { photo: string }
 
 export const people: Person[] = peopleData.map((p) => ({ ...p, photo: `/people/${p.slug}.webp` }))
 export const personBySlug = (slug: string) => people.find((p) => p.slug === slug)
@@ -263,6 +193,59 @@ export const site = {
       { title: 'Elevate', text: 'We inspire growth, innovation, and transformation in organizations and communities.' },
     ],
   },
+  // The /about page
+  firm: {
+    headline: 'An African challenger firm, built on independence and depth.',
+    lead: 'Ndakala Advisory LLP brings the technical depth of a large firm and the attention of a partner-led practice to organisations in Kenya, Uganda and across Africa.',
+    glance: [
+      { value: '300+', label: 'Clients served across four sectors' },
+      { value: '60+', label: 'Professionals in audit, tax, advisory, HR and IT' },
+      { value: '150+', label: 'Years of combined partner and board experience' },
+      { value: '2', label: 'Offices: Nairobi and Kampala' },
+      { value: 'auto', label: 'Specialist services across four service lines' },
+      { value: '110+', label: 'Countries reached through Praxity' },
+    ],
+    organised: 'We are organised so that every client gets both a specialist service team and a team that knows its sector. A partner leads each relationship; directors and managers who specialise in your sector run the work day to day; and specialists from tax, IT, HR and corporate finance join whenever the work needs them.',
+    // The story, told in chapters at the top of /about
+    story: [
+      { kicker: 'Where we began', title: 'Built on two decades at the top of the profession', text: 'Ndakala Advisory was founded by CPA Noah Ndakala after more than twenty years at senior and partner level in leading local and international audit firms. He set out to build a firm that combines the technical depth of a large firm with something clients told him they missed: a partner who knows their business and stays close to it.' },
+      { kicker: 'How we grew', title: 'From audit and tax to a full advisory firm', text: 'Clients who came to us for audit and tax asked us to help with more: risk, transactions, systems, payroll and people. The firm grew into four service lines and a multidisciplinary team of more than 60 professionals, serving more than 300 corporates, public benefit organisations, financial institutions and public bodies.' },
+      { kicker: 'Across the region', title: 'Nairobi and Kampala', text: 'As our clients expanded across East Africa, so did we. Our Uganda affiliate, Ndakala & Partners LLP, is led from Kampala by CPA Christine Mayengo, so clients operating in both countries have one team that understands both regimes.' },
+      { kicker: 'Global reach', title: 'An independent member of Praxity', text: 'Ndakala Advisory became an independent member firm of Praxity Global Alliance, giving our clients access to trusted partner firms in more than 110 countries while we remain independent and locally owned.' },
+      { kicker: 'Today', title: 'An African challenger firm', text: 'Today we are guided by an Advisory Board of seasoned business leaders, share our thinking through the Tax Breakfast Forum and the Compliance Forum, and measure ourselves by one test: whether our clients make better decisions because they worked with us.' },
+    ],
+    praxityQuote: { text: 'genuine, proven value rather than simply providing a global badge', by: 'CPA Noah Ndakala, Managing Partner, on joining Praxity' },
+    praxityPoints: [
+      { title: 'Cross-border reach', text: 'Access to independent member firms in more than 110 countries when your business, investors or group operate abroad.' },
+      { title: 'Shared knowledge', text: 'Technical resources, training and specialist networks shared across the alliance.' },
+      { title: 'Local ownership', text: 'Ndakala remains independent and locally owned, with decisions made here, close to our clients.' },
+    ],
+    praxityPage: {
+      lead: 'Praxity is a global alliance of independent accounting and advisory firms. Membership gives Ndakala Advisory’s clients trusted partners wherever they do business, while we remain independent and locally owned.',
+      what: [
+        'Praxity brings together independent, owner-managed firms that share high standards of quality and client service. Member firms keep their own names, ownership and decision-making, and work together on cross-border clients, technical knowledge and training.',
+        'Firms do not simply join: they are admitted after meeting the alliance’s standards. Ndakala Advisory’s admission made it one of the alliance’s member firms in East Africa.',
+      ],
+      benefits: [
+        { title: 'One call, many countries', text: 'If your business, parent company, investors or suppliers are abroad, we connect you with a trusted Praxity firm there and coordinate the work.' },
+        { title: 'Group audits and reporting', text: 'For subsidiaries of international groups, we work with the group auditor’s Praxity colleagues to the group’s timetable and standards.' },
+        { title: 'Cross-border tax', text: 'Transfer pricing, withholding tax on cross-border payments and double tax agreements, with partner firms on the other side of the transaction.' },
+        { title: 'Shared knowledge', text: 'Access to the alliance’s technical resources, specialist networks and training, which keeps our teams current.' },
+        { title: 'Inbound investors', text: 'International businesses entering Kenya or Uganda reach us through Praxity firms in their home countries.' },
+        { title: 'Independence', text: 'Decisions about your work are made here in Nairobi and Kampala, by people who know you.' },
+      ],
+      quotes: [
+        { text: 'genuine, proven value rather than simply providing a global badge', by: 'CPA Noah Ndakala, Managing Partner, on joining Praxity' },
+        { text: 'one of the continent’s most dynamic regions', by: 'Samantha Louis, Chief Executive of Praxity, on East Africa' },
+      ],
+    },
+    quality: [
+      { title: 'International standards', text: 'Audits are performed under International Standards on Auditing, with financial reporting to IFRS, IFRS for SMEs and IPSAS.' },
+      { title: 'Independence checks', text: 'Every engagement is checked against the IESBA Code of Ethics before we accept it, and kept under review throughout.' },
+      { title: 'Partner review', text: 'A partner reviews the key judgements and signs every opinion and report the firm issues.' },
+      { title: 'Confidentiality', text: 'Client information is held on secure systems, accessed only by the engagement team, and handled in line with the Data Protection Act, 2019.' },
+    ],
+  },
   whyTitle: 'Why organisations choose Ndakala',
   reasons: [
     { title: 'Proven expertise', text: 'More than 150 years of combined experience in audit, tax and legal advisory, bringing practical insight and a cross-disciplinary view.' },
@@ -295,7 +278,8 @@ export const site = {
   social: {} as Record<string, string>,
 }
 
-export type Logo = { slug: string; name: string; kind: 'client' | 'partner'; src: string }
+/** Client references are grouped by the sector the organisation is in, not by the service it bought. */
+export type Logo = { slug: string; name: string; kind: 'client' | 'partner'; sector?: SectorKey; src: string }
 export const logos: Logo[] = (
-[{"kind": "client", "slug": "office-of-the-auditor-general", "name": "Office of the Auditor-General"}, {"kind": "client", "slug": "zuri-health", "name": "Zuri Health"}, {"kind": "client", "slug": "gertrude-s-children-s-hospital", "name": "Gertrude's Children's Hospital"}, {"kind": "client", "slug": "kilimall", "name": "Kilimall"}, {"kind": "client", "slug": "andbeyond", "name": "&Beyond"}, {"kind": "client", "slug": "speedaf-express", "name": "Speedaf Express"}, {"kind": "client", "slug": "voltalia", "name": "Voltalia"}, {"kind": "client", "slug": "bristol-park-hospital", "name": "Bristol Park Hospital"}, {"kind": "client", "slug": "kenya-property-developers-association", "name": "Kenya Property Developers Association"}, {"kind": "client", "slug": "kpc-retirement-benefits-scheme", "name": "KPC Retirement Benefits Scheme"}, {"kind": "client", "slug": "enwealth", "name": "Enwealth"}, {"kind": "client", "slug": "verity", "name": "Verity"}, {"kind": "client", "slug": "avic-international", "name": "AVIC International"}, {"kind": "client", "slug": "btn", "name": "BTN"}, {"kind": "client", "slug": "gobeba", "name": "Gobeba"}, {"kind": "client", "slug": "boma", "name": "BOMA"}, {"kind": "client", "slug": "balloon-safaris", "name": "Balloon Safaris"}, {"kind": "client", "slug": "international-french-school-of-nairobi", "name": "International French School of Nairobi"}, {"kind": "client", "slug": "youth-alive-kenya", "name": "Youth Alive! Kenya"}, {"kind": "client", "slug": "kituo-cha-sheria", "name": "Kituo Cha Sheria"}, {"kind": "client", "slug": "act-act-change-transform", "name": "Act! (Act Change Transform)"}, {"kind": "client", "slug": "tembo-sacco", "name": "Tembo Sacco"}, {"kind": "client", "slug": "chai-sacco", "name": "Chai Sacco"}, {"kind": "client", "slug": "yetu-sacco", "name": "Yetu Sacco"}, {"kind": "client", "slug": "mns-risk-and-insurance-brokers", "name": "MNS Risk & Insurance Brokers"}, {"kind": "client", "slug": "bloom-insurance-brokers", "name": "Bloom Insurance Brokers"}, {"kind": "client", "slug": "mycredit", "name": "MyCredit"}, {"kind": "client", "slug": "gateway-logistics", "name": "Gateway Logistics"}, {"kind": "client", "slug": "amriya", "name": "Amriya"}, {"kind": "client", "slug": "romo-house", "name": "Romo House"}, {"kind": "client", "slug": "far-east-cable", "name": "Far East Cable"}, {"kind": "client", "slug": "gulsan", "name": "Gulsan"}, {"kind": "client", "slug": "west-china-cement", "name": "West China Cement"}, {"kind": "client", "slug": "ibtci", "name": "IBTCI"}, {"kind": "client", "slug": "chanzi", "name": "Chanzi"}, {"kind": "client", "slug": "gsm-retail-kenya", "name": "GSM Retail Kenya"}, {"kind": "client", "slug": "cerapack", "name": "Cerapack"}, {"kind": "client", "slug": "sky-brite", "name": "Sky-Brite"}, {"kind": "client", "slug": "delve-training", "name": "Delve Training"}, {"kind": "client", "slug": "innovi", "name": "Innovi"}, {"kind": "client", "slug": "sustainet-group", "name": "Sustainet Group"}, {"kind": "client", "slug": "gtc-nairobi", "name": "GTC Nairobi"}, {"kind": "client", "slug": "the-bull", "name": "The Bull"}, {"kind": "client", "slug": "kaburus", "name": "Kaburus"}, {"kind": "client", "slug": "fep", "name": "FEP"}, {"kind": "client", "slug": "ics-sp", "name": "ICS SP"}, {"kind": "client", "slug": "vambeco", "name": "Vambeco"}, {"kind": "client", "slug": "hydromatics", "name": "Hydromatics"}, {"kind": "client", "slug": "timber-treatment-international", "name": "Timber Treatment International"}, {"kind": "client", "slug": "di-lorenzo", "name": "Di Lorenzo"}, {"kind": "client", "slug": "sphc", "name": "SPHC"}, {"kind": "client", "slug": "kpa-pension-scheme", "name": "KPA Pension Scheme"}, {"kind": "partner", "slug": "kenya-revenue-authority", "name": "Kenya Revenue Authority"}, {"kind": "partner", "slug": "icpak", "name": "ICPAK"}, {"kind": "partner", "slug": "cpa-uganda", "name": "CPA Uganda"}, {"kind": "partner", "slug": "institute-of-internal-auditors-kenya", "name": "Institute of Internal Auditors Kenya"}, {"kind": "partner", "slug": "institute-of-certified-secretaries", "name": "Institute of Certified Secretaries"}, {"kind": "partner", "slug": "institute-of-human-resource-management", "name": "Institute of Human Resource Management"}, {"kind": "partner", "slug": "un-global-compact-network-kenya", "name": "UN Global Compact Network Kenya"}, {"kind": "partner", "slug": "capital-markets-authority", "name": "Capital Markets Authority"}, {"kind": "partner", "slug": "insurance-regulatory-authority", "name": "Insurance Regulatory Authority"}, {"kind": "partner", "slug": "retirement-benefits-authority", "name": "Retirement Benefits Authority"}, {"kind": "partner", "slug": "sasra", "name": "SASRA"}, {"kind": "partner", "slug": "financial-reporting-centre", "name": "Financial Reporting Centre"}, {"kind": "partner", "slug": "ministry-of-co-operatives-and-msme-development", "name": "Ministry of Co-operatives and MSME Development"}, {"kind": "partner", "slug": "nita", "name": "NITA"}, {"kind": "partner", "slug": "association-of-turnaround-and-insolvency-kenya", "name": "Association of Turnaround & Insolvency Kenya"}, {"kind": "partner", "slug": "unicorn-registrars", "name": "Unicorn Registrars"}, {"kind": "partner", "slug": "silverlake", "name": "Silverlake"}, {"kind": "partner", "slug": "wingubox", "name": "Wingubox"}, {"kind": "partner", "slug": "tally", "name": "Tally"}] as { slug: string; name: string; kind: 'client' | 'partner' }[]
+[{"kind": "client", "slug": "office-of-the-auditor-general", "name": "Office of the Auditor-General", "sector": "public"}, {"kind": "client", "slug": "zuri-health", "name": "Zuri Health", "sector": "corporate"}, {"kind": "client", "slug": "gertrude-s-children-s-hospital", "name": "Gertrude's Children's Hospital", "sector": "pbo"}, {"kind": "client", "slug": "kilimall", "name": "Kilimall", "sector": "corporate"}, {"kind": "client", "slug": "andbeyond", "name": "&Beyond", "sector": "corporate"}, {"kind": "client", "slug": "speedaf-express", "name": "Speedaf Express", "sector": "corporate"}, {"kind": "client", "slug": "voltalia", "name": "Voltalia", "sector": "corporate"}, {"kind": "client", "slug": "bristol-park-hospital", "name": "Bristol Park Hospital", "sector": "corporate"}, {"kind": "client", "slug": "kenya-property-developers-association", "name": "Kenya Property Developers Association", "sector": "pbo"}, {"kind": "client", "slug": "kpc-retirement-benefits-scheme", "name": "KPC Retirement Benefits Scheme", "sector": "financial"}, {"kind": "client", "slug": "enwealth", "name": "Enwealth", "sector": "financial"}, {"kind": "client", "slug": "verity", "name": "Verity", "sector": "corporate"}, {"kind": "client", "slug": "avic-international", "name": "AVIC International", "sector": "corporate"}, {"kind": "client", "slug": "btn", "name": "BTN", "sector": "corporate"}, {"kind": "client", "slug": "gobeba", "name": "Gobeba", "sector": "corporate"}, {"kind": "client", "slug": "boma", "name": "BOMA", "sector": "pbo"}, {"kind": "client", "slug": "balloon-safaris", "name": "Balloon Safaris", "sector": "corporate"}, {"kind": "client", "slug": "international-french-school-of-nairobi", "name": "International French School of Nairobi", "sector": "pbo"}, {"kind": "client", "slug": "youth-alive-kenya", "name": "Youth Alive! Kenya", "sector": "pbo"}, {"kind": "client", "slug": "kituo-cha-sheria", "name": "Kituo Cha Sheria", "sector": "pbo"}, {"kind": "client", "slug": "act-act-change-transform", "name": "Act! (Act Change Transform)", "sector": "pbo"}, {"kind": "client", "slug": "tembo-sacco", "name": "Tembo Sacco", "sector": "financial"}, {"kind": "client", "slug": "chai-sacco", "name": "Chai Sacco", "sector": "financial"}, {"kind": "client", "slug": "yetu-sacco", "name": "Yetu Sacco", "sector": "financial"}, {"kind": "client", "slug": "mns-risk-and-insurance-brokers", "name": "MNS Risk & Insurance Brokers", "sector": "financial"}, {"kind": "client", "slug": "bloom-insurance-brokers", "name": "Bloom Insurance Brokers", "sector": "financial"}, {"kind": "client", "slug": "mycredit", "name": "MyCredit", "sector": "financial"}, {"kind": "client", "slug": "gateway-logistics", "name": "Gateway Logistics", "sector": "corporate"}, {"kind": "client", "slug": "amriya", "name": "Amriya", "sector": "corporate"}, {"kind": "client", "slug": "romo-house", "name": "Romo House", "sector": "corporate"}, {"kind": "client", "slug": "far-east-cable", "name": "Far East Cable", "sector": "corporate"}, {"kind": "client", "slug": "gulsan", "name": "Gulsan", "sector": "corporate"}, {"kind": "client", "slug": "west-china-cement", "name": "West China Cement", "sector": "corporate"}, {"kind": "client", "slug": "ibtci", "name": "IBTCI", "sector": "pbo"}, {"kind": "client", "slug": "chanzi", "name": "Chanzi", "sector": "corporate"}, {"kind": "client", "slug": "gsm-retail-kenya", "name": "GSM Retail Kenya", "sector": "corporate"}, {"kind": "client", "slug": "cerapack", "name": "Cerapack", "sector": "corporate"}, {"kind": "client", "slug": "sky-brite", "name": "Sky-Brite", "sector": "corporate"}, {"kind": "client", "slug": "delve-training", "name": "Delve Training", "sector": "corporate"}, {"kind": "client", "slug": "innovi", "name": "Innovi", "sector": "corporate"}, {"kind": "client", "slug": "sustainet-group", "name": "Sustainet Group", "sector": "pbo"}, {"kind": "client", "slug": "gtc-nairobi", "name": "GTC Nairobi", "sector": "corporate"}, {"kind": "client", "slug": "the-bull", "name": "The Bull", "sector": "corporate"}, {"kind": "client", "slug": "kaburus", "name": "Kaburus", "sector": "corporate"}, {"kind": "client", "slug": "fep", "name": "FEP", "sector": "corporate"}, {"kind": "client", "slug": "ics-sp", "name": "ICS SP", "sector": "corporate"}, {"kind": "client", "slug": "vambeco", "name": "Vambeco", "sector": "corporate"}, {"kind": "client", "slug": "hydromatics", "name": "Hydromatics", "sector": "corporate"}, {"kind": "client", "slug": "timber-treatment-international", "name": "Timber Treatment International", "sector": "corporate"}, {"kind": "client", "slug": "di-lorenzo", "name": "Di Lorenzo", "sector": "corporate"}, {"kind": "client", "slug": "sphc", "name": "SPHC", "sector": "corporate"}, {"kind": "client", "slug": "kpa-pension-scheme", "name": "KPA Pension Scheme", "sector": "financial"}, {"kind": "partner", "slug": "kenya-revenue-authority", "name": "Kenya Revenue Authority"}, {"kind": "partner", "slug": "icpak", "name": "ICPAK"}, {"kind": "partner", "slug": "cpa-uganda", "name": "CPA Uganda"}, {"kind": "partner", "slug": "institute-of-internal-auditors-kenya", "name": "Institute of Internal Auditors Kenya"}, {"kind": "partner", "slug": "institute-of-certified-secretaries", "name": "Institute of Certified Secretaries"}, {"kind": "partner", "slug": "institute-of-human-resource-management", "name": "Institute of Human Resource Management"}, {"kind": "partner", "slug": "un-global-compact-network-kenya", "name": "UN Global Compact Network Kenya"}, {"kind": "partner", "slug": "capital-markets-authority", "name": "Capital Markets Authority"}, {"kind": "partner", "slug": "insurance-regulatory-authority", "name": "Insurance Regulatory Authority"}, {"kind": "partner", "slug": "retirement-benefits-authority", "name": "Retirement Benefits Authority"}, {"kind": "partner", "slug": "sasra", "name": "SASRA"}, {"kind": "partner", "slug": "financial-reporting-centre", "name": "Financial Reporting Centre"}, {"kind": "partner", "slug": "ministry-of-co-operatives-and-msme-development", "name": "Ministry of Co-operatives and MSME Development"}, {"kind": "partner", "slug": "nita", "name": "NITA"}, {"kind": "partner", "slug": "association-of-turnaround-and-insolvency-kenya", "name": "Association of Turnaround & Insolvency Kenya"}, {"kind": "partner", "slug": "unicorn-registrars", "name": "Unicorn Registrars"}, {"kind": "partner", "slug": "silverlake", "name": "Silverlake"}, {"kind": "partner", "slug": "wingubox", "name": "Wingubox"}, {"kind": "partner", "slug": "tally", "name": "Tally"}] as { slug: string; name: string; kind: 'client' | 'partner'; sector?: SectorKey }[]
 ).map((l) => ({ ...l, src: `/logos/${l.slug}.png` }))

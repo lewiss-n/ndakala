@@ -12,13 +12,14 @@ export type Article = {
   category: string
   author: string
   published: boolean
+  featured: boolean
   published_at: string
   updated_at: string
 }
 
-const COLS = `id, slug, title, excerpt, body, cover, category, author, published, published_at::text, updated_at::text`
+const COLS = `id, slug, title, excerpt, body, cover, category, author, published, featured, published_at::text, updated_at::text`
 // Lists skip the body, which can be long.
-const LIST_COLS = `id, slug, title, excerpt, '' AS body, cover, category, author, published, published_at::text, updated_at::text`
+const LIST_COLS = `id, slug, title, excerpt, '' AS body, cover, category, author, published, featured, published_at::text, updated_at::text`
 
 export const listArticles = (opts: { live?: boolean; limit?: number; category?: string } = {}) =>
   query<Article>(
@@ -27,6 +28,12 @@ export const listArticles = (opts: { live?: boolean; limit?: number; category?: 
      ORDER BY published_at DESC LIMIT $2`,
     [opts.live ?? null, opts.limit ?? 500, opts.category ?? null],
   )
+
+/** The highlights at the top of the homepage: the newest featured articles, or the newest articles if none are featured. */
+export async function getHighlights(limit = 4) {
+  const featured = await query<Article>(`SELECT ${LIST_COLS} FROM articles WHERE featured AND published AND published_at <= now() ORDER BY published_at DESC LIMIT $1`, [limit])
+  return featured.length ? featured : query<Article>(`SELECT ${LIST_COLS} FROM articles WHERE published AND published_at <= now() ORDER BY published_at DESC LIMIT $1`, [Math.min(limit, 3)])
+}
 
 export const getArticle = (id: number) => one<Article>(`SELECT ${COLS} FROM articles WHERE id = $1`, [id])
 
@@ -46,18 +53,18 @@ export type ArticleInput = Omit<Article, 'id' | 'slug' | 'updated_at'>
 
 export async function saveArticle(input: ArticleInput, id?: number) {
   const slug = await uniqueSlug('articles', input.title, id)
-  const v = [slug, input.title, input.excerpt, input.body, input.cover, input.category, input.author, input.published, input.published_at]
+  const v = [slug, input.title, input.excerpt, input.body, input.cover, input.category, input.author, input.published, input.published_at, input.featured]
   if (id) {
     // The address stays the same once published, so shared links keep working.
     const row = await one<{ id: number }>(
       `UPDATE articles SET slug = CASE WHEN published THEN slug ELSE $1 END, title = $2, excerpt = $3, body = $4, cover = $5, category = $6,
-       author = $7, published = $8, published_at = $9, updated_at = now() WHERE id = $10 RETURNING id`,
+       author = $7, published = $8, published_at = $9, featured = $10, updated_at = now() WHERE id = $11 RETURNING id`,
       [...v, id],
     )
     return row?.id
   }
   const row = await one<{ id: number }>(
-    `INSERT INTO articles (slug, title, excerpt, body, cover, category, author, published, published_at) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9) RETURNING id`,
+    `INSERT INTO articles (slug, title, excerpt, body, cover, category, author, published, published_at, featured) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) RETURNING id`,
     v,
   )
   return row?.id

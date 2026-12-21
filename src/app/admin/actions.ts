@@ -18,8 +18,9 @@ const TIME = /^\d{2}:\d{2}$/
 /** A date and time typed in Nairobi. */
 const nairobi = (date: string, time: string) => new Date(`${date}T${time}:00+03:00`).toISOString()
 const cover = (fd: FormData) => {
-  const c = str(fd, 'cover', 60)
-  return IMAGE_RE.test(c) ? c : null
+  const c = str(fd, 'cover', 80)
+  // An uploaded photo, or one of the site’s own images (used by the articles added with the website)
+  return IMAGE_RE.test(c) || /^\/images\/[a-z0-9/_-]+\.webp$/.test(c) ? c : null
 }
 const fail = (fieldErrors: Record<string, string>): FormState => ({ error: 'Please fix the highlighted fields.', fieldErrors })
 
@@ -87,7 +88,7 @@ export async function saveArticleAction(_prev: FormState, fd: FormData): Promise
   const publishedAt = existing && existing.published_at.slice(0, 10) === date ? existing.published_at : nairobi(DATE.test(date) ? date : new Date().toISOString().slice(0, 10), '09:00')
 
   const saved = await saveArticle(
-    { title, body, excerpt, cover: cover(fd), category: category || 'advisory', author: str(fd, 'author', 120), published: publish, published_at: publishedAt },
+    { title, body, excerpt, cover: cover(fd), category: category || 'advisory', author: str(fd, 'author', 120), published: publish, published_at: publishedAt, featured: fd.get('featured') === 'on' },
     id,
   )
   if (!saved) return { error: 'The article couldn’t be saved. Please try again.' }

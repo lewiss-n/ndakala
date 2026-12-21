@@ -1,6 +1,8 @@
 /** Article categories (safe to use in browser code). */
 export const INSIGHT_CATEGORIES = [
   { label: 'Tax', value: 'tax' },
+  { label: 'Economic outlook', value: 'economy' },
+  { label: 'Sector updates', value: 'sectors' },
   { label: 'Audit & Assurance', value: 'audit' },
   { label: 'Advisory', value: 'advisory' },
   { label: 'Governance & Risk', value: 'governance' },

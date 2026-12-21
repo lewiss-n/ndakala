@@ -36,7 +36,7 @@ export default async function Articles({ searchParams }: { searchParams: Promise
               <span className="row__thumb">{a.cover ? /* eslint-disable-next-line @next/next/no-img-element */ <img src={imageUrl(a.cover, 'sm')} alt="" /> : null}</span>
               <span className="row__main">
                 <b>{a.title}</b>
-                <span className="muted">{INSIGHT_LABELS[a.category] ?? a.category} · {fmtDate(a.published_at, { day: 'numeric', month: 'short', year: 'numeric' })}</span>
+                <span className="muted">{INSIGHT_LABELS[a.category] ?? a.category} · {fmtDate(a.published_at, { day: 'numeric', month: 'short', year: 'numeric' })}{a.featured ? ' · ★ Homepage highlight' : ''}</span>
               </span>
               <Status live={a.published} label={a.published && future(a.published_at) ? 'Scheduled' : undefined} />
               <span className="row__go">Edit</span>

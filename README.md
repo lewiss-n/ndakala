@@ -240,3 +240,11 @@ vercel.json              Vercel demo settings (the article-copy schedule)
 src/lib/storage.ts       file storage: the server's disk, or Vercel Blob on Vercel
 .github/workflows/       builds the Docker image on GitHub
 ```
+
+## In-depth content (services and people)
+
+- **Service pages** (`/services/<line>` and `/services/<line>/<service>`) are written in `src/content/practice/` — one file per service line (`audit.ts`, `tax.ts`, `advisory.ts`, `consulting.ts`). Each service has an overview, why it matters, what we do, how we work, what you receive, standards and regulation, sectors served, typical engagements and FAQs.
+- **Named client case studies** go in a service’s `cases` list. Leave it empty until the client has agreed to be named; the section only appears when it has entries.
+- **People** (`/people` and `/people/<slug>`) are in `src/content/people.ts`, including the “at a glance” metric boxes, highlights, focus areas, sectors, education and memberships. The People section shows the Advisory Board, Partners, and Directors & Managers, up to 20 people.
+- **Client logos** in `src/content/firm.ts` carry a `sector`, which decides where they appear on service pages.
+- **The featured article** on the homepage is chosen in the admin panel: tick “Feature on the homepage” when editing an article.

@@ -96,21 +96,30 @@ export function VacancyRow({ v }: { v: Job }) {
   )
 }
 
-export function PersonCard({ p, i = 0, showBio = false, tag }: { p: Person; i?: number; showBio?: boolean; tag?: string }) {
+export function PersonCard({ p, i = 0, tag, compact = false }: { p: Person; i?: number; tag?: string; compact?: boolean }) {
+  const lead = p.metrics?.find((m) => /\d/.test(m.value))
   const inner = (
     <>
       <div className="person__photo">
         <Img src={p.photo} alt={p.name} sizes="(min-width: 1000px) 25vw, 50vw" width={900} height={1125} />
+        {lead && !compact && (
+          <span className="person__metric">
+            <b>{lead.value}</b>
+            <span>{lead.label}</span>
+          </span>
+        )}
       </div>
       <h3 className="h3">{fullName(p)}</h3>
       <p>{p.role}</p>
+      {p.specialism && !compact && <p className="person__spec">{p.specialism}</p>}
       {p.credentials && <small>{p.credentials}</small>}
       {tag && <span className="person__tag">{tag}</span>}
+      {p.bio && !compact && <span className="person__more">View profile <span aria-hidden>→</span></span>}
     </>
   )
   return (
     <Reveal delay={(i % 4) * 0.06}>
-      {showBio && p.bio ? (
+      {p.bio ? (
         <Link href={`/people/${p.slug}`} className="person">{inner}</Link>
       ) : (
         <div className="person">{inner}</div>
